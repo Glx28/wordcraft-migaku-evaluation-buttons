@@ -29,20 +29,6 @@ In the file, the example line is commented out. Remove `//` to turn that slot on
 
 Migaku language codes supported by the script are listed in `SUPPORTED_LANGUAGES` immediately above the five button slots. Slots start empty and the example settings are generic, not tied to anyone's personal study setup.
 
-### Japanese example
-
-To configure four Japanese-only buttons, replace the five `BUTTON_1` through `BUTTON_5` slot definitions with:
-
-```js
-const BUTTON_1 = [{ language: 'ja', label: 'Meaning', action: 'fail' }][0] || null;
-const BUTTON_2 = [{ language: 'ja', label: 'Reading', action: 'fail' }][0] || null;
-const BUTTON_3 = [{ language: 'ja', label: 'Grammar', action: 'fail' }][0] || null;
-const BUTTON_4 = [{ language: 'ja', label: 'Context', action: 'fail' }][0] || null;
-const BUTTON_5 = [][0] || null;
-```
-
-These are optional example settings; the userscript itself still starts with no enabled buttons. Each Notes counter key is derived from its label.
-
 ## What a click does
 
 The script adds one count to a marked JSON line at the bottom of the current card's Migaku Notes, saves the card, then invokes the configured native Migaku Fail or Pass action. Example Notes line:
