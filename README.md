@@ -11,17 +11,23 @@ A Violentmonkey userscript that adds up to five configurable evaluation buttons 
 
 ## Configure buttons
 
-All settings are at the top of the userscript. Each `BUTTON_1` through `BUTTON_5` slot has one commented example. Uncomment that line, then rename its label/key and choose `fail` or `pass` beside the label:
+Open the top **EDIT THESE SETTINGS** section. For each button you want, uncomment one example line and change only these three fields:
+
+| Field | What to enter |
+|---|---|
+| `language` | A Migaku code such as `'zh'` or `'fr'`; use `'*'` for every supported language. |
+| `label` | The text shown on the button. This also supplies the Notes counter name automatically. |
+| `action` | `'fail'` or `'pass'` — the native Migaku grade after the Notes save. |
 
 ```js
 const BUTTON_1 = [
-  { enabled: true, languages: ['fr'], label: 'Gender', action: 'fail', key: 'gender' },
+  { language: 'zh', label: 'Tones', action: 'fail' },
 ][0] || null;
 ```
 
-In the file, the example object is commented out: remove `//` from that line to activate it. Change `label` to the button text, `key` to its stable JSON counter name, and `action` to `'fail'` or `'pass'`. The example applies to every supported language, so it has no personal language default; narrow `languages` to codes such as `['fr']` or `['zh']` when needed. `LANGUAGE_OVERRIDE` should normally stay `'auto'`.
+In the file, the example line is commented out. Remove `//` to turn that slot on. The label is also the counter key after simple normalization: `Wrong tones` becomes `wrong_tones`; non-Latin labels are supported too. There is no separate key or enabled flag. A language can also be an array, such as `['fr', 'de']`. `LANGUAGE_OVERRIDE` should normally stay `'auto'`.
 
-Migaku language codes supported by the script are listed in `SUPPORTED_LANGUAGES` near the top. A button can also use language-specific labels and keys with `labels` and `keys` maps, if needed.
+Migaku language codes supported by the script are listed in `SUPPORTED_LANGUAGES` immediately above the five button slots. Slots start empty and the example settings are generic, not tied to anyone's personal study setup.
 
 ## What a click does
 

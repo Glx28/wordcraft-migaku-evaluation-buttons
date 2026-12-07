@@ -12,24 +12,24 @@
 (() => {
   'use strict';
   /* ======================== EDIT THESE SETTINGS ======================== */
-  // Uncomment one line in a slot to enable it. Rename label/key and choose the
-  // native Migaku action immediately beside the label. All slots start empty.
+  // Uncomment one line in a slot. Edit only language, label, and action.
+  // The label automatically becomes the Notes counter key.
   const SUPPORTED_LANGUAGES = ['yue', 'en', 'fr', 'de', 'it', 'ja', 'ko', 'zh', 'pt', 'es', 'vi'];
   const LANGUAGE_OVERRIDE = 'auto'; // auto, or one code from SUPPORTED_LANGUAGES
   const BUTTON_1 = [
-    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+    // { language: '*', label: 'Button 1', action: 'fail' },
   ][0] || null;
   const BUTTON_2 = [
-    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+    // { language: '*', label: 'Button 2', action: 'fail' },
   ][0] || null;
   const BUTTON_3 = [
-    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+    // { language: '*', label: 'Button 3', action: 'fail' },
   ][0] || null;
   const BUTTON_4 = [
-    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+    // { language: '*', label: 'Button 4', action: 'fail' },
   ][0] || null;
   const BUTTON_5 = [
-    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+    // { language: '*', label: 'Button 5', action: 'fail' },
   ][0] || null;
 
   // These are deliberately conservative. Add a selector only after confirming
@@ -131,10 +131,18 @@
   function configuredButtons(language) {
     if (!language) return [];
     return BUTTONS.flatMap((b) => {
-      if (!b || b.enabled !== true || !Array.isArray(b.languages) || !b.languages.includes(language)) return [];
-      const resolved = { ...b, label: b.labels?.[language] ?? b.label, key: b.keys?.[language] ?? b.key };
-      return typeof resolved.label === 'string' && resolved.label.trim() && /^[a-z][a-z0-9_]{0,47}$/i.test(resolved.key || '') && ['pass', 'fail'].includes(resolved.action) ? [resolved] : [];
+      if (!b) return [];
+      const languages = b.language === '*' ? SUPPORTED_LANGUAGES : Array.isArray(b.language) ? b.language : [b.language];
+      if (!languages.includes(language)) return [];
+      const resolved = { ...b, key: counterKey(b.label) };
+      return typeof resolved.label === 'string' && resolved.label.trim() && resolved.key && ['pass', 'fail'].includes(resolved.action) ? [resolved] : [];
     });
+  }
+
+  function counterKey(label) {
+    const key = clean(label).normalize('NFKC').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
+    return key && [...key].length <= 48 ? key : '';
   }
 
   function readMarkedNotes(value) {
@@ -153,7 +161,7 @@
 
   function writeMarkedNotes(value, key) {
     const { counters, present, rows, rowIndex } = readMarkedNotes(value);
-    counters[key] = (counters[key] || 0) + 1;
+    counters[key] = (Object.hasOwn(counters, key) ? counters[key] : 0) + 1;
     const row = `${EVAL_PREFIX}${JSON.stringify(counters)}`;
     if (present) rows[rowIndex] = row;
     else rows.push(row);
@@ -490,7 +498,7 @@
   // Pure helpers are exposed only for local test harnesses; no card data or
   // credentials are exposed on window.
   if (location.hostname === '127.0.0.1' && location.search.includes('wordcraft-test=1')) {
-    Object.defineProperty(window, '__wordcraftEvaluationTest', { value: Object.freeze({ readMarkedNotes, writeMarkedNotes }) });
+    Object.defineProperty(window, '__wordcraftEvaluationTest', { value: Object.freeze({ counterKey, readMarkedNotes, writeMarkedNotes }) });
   }
 
   observer = new MutationObserver((records) => {
