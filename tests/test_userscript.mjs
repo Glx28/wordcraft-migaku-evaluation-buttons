@@ -10,7 +10,7 @@ assert.match(source, /@version\s+0\.2\.0/);
 assert.match(source, /@namespace\s+wordcraft-migaku-evaluation-buttons/);
 assert.match(source, /@inject-into\s+page/);
 for (let slot = 1; slot <= 5; slot += 1) {
-  assert.match(source, new RegExp(`const BUTTON_${slot} = \\{\\s+enabled: false,`), `slot ${slot} starts disabled`);
+  assert.ok(source.includes(`const BUTTON_${slot} = [\n    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },\n  ][0] || null;`), `slot ${slot} starts empty with an uncommentable example`);
 }
 assert.match(source, /Saving evaluation…/);
 assert.match(source, /document\.documentElement\.append\(root\)/);

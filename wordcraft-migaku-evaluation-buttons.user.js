@@ -12,45 +12,25 @@
 (() => {
   'use strict';
   /* ======================== EDIT THESE SETTINGS ======================== */
-  // Enable a slot, rename its label/key, then choose pass or fail. Slots start
-  // disabled so installing this script never changes review behavior by default.
+  // Uncomment one line in a slot to enable it. Rename label/key and choose the
+  // native Migaku action immediately beside the label. All slots start empty.
   const SUPPORTED_LANGUAGES = ['yue', 'en', 'fr', 'de', 'it', 'ja', 'ko', 'zh', 'pt', 'es', 'vi'];
   const LANGUAGE_OVERRIDE = 'auto'; // auto, or one code from SUPPORTED_LANGUAGES
-  const BUTTON_1 = {
-    enabled: false,
-    languages: SUPPORTED_LANGUAGES,
-    label: 'Button 1',
-    action: 'fail', // 'fail' or 'pass'
-    key: 'button_1',
-  };
-  const BUTTON_2 = {
-    enabled: false,
-    languages: SUPPORTED_LANGUAGES,
-    label: 'Button 2',
-    action: 'fail', // 'fail' or 'pass'
-    key: 'button_2',
-  };
-  const BUTTON_3 = {
-    enabled: false,
-    languages: SUPPORTED_LANGUAGES,
-    label: 'Button 3',
-    action: 'fail', // 'fail' or 'pass'
-    key: 'button_3',
-  };
-  const BUTTON_4 = {
-    enabled: false,
-    languages: SUPPORTED_LANGUAGES,
-    label: 'Button 4',
-    action: 'fail', // 'fail' or 'pass'
-    key: 'button_4',
-  };
-  const BUTTON_5 = {
-    enabled: false,
-    languages: SUPPORTED_LANGUAGES,
-    label: 'Button 5',
-    action: 'fail', // 'fail' or 'pass'
-    key: 'button_5',
-  };
+  const BUTTON_1 = [
+    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+  ][0] || null;
+  const BUTTON_2 = [
+    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+  ][0] || null;
+  const BUTTON_3 = [
+    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+  ][0] || null;
+  const BUTTON_4 = [
+    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+  ][0] || null;
+  const BUTTON_5 = [
+    // { enabled: true, languages: SUPPORTED_LANGUAGES, label: 'My button', action: 'fail', key: 'my_button' },
+  ][0] || null;
 
   // These are deliberately conservative. Add a selector only after confirming
   // it in Migaku's current DOM. Accessible name/title matching is the fallback.
